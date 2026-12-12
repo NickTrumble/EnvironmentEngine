@@ -5,7 +5,8 @@
 # Add source to this project's executable.
 add_executable(EnvironmentEngine
     src/main.cpp
-)
+    "src/core/Grid2D.hpp"
+    "src/core/Grid2D.tpp")
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET EnvironmentEngine PROPERTY CXX_STANDARD 20)
 endif()

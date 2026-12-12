@@ -6,3 +6,10 @@ This is a work-in-progress, designed to in the end capture a spherical planet, g
 ## Tests
 
 ## Benchmarks
+
+## Directory
+
+### Core
+
+#### Grid2D
+Provides a generic-type basic 2D class.
