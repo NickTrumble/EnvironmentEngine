@@ -7,13 +7,11 @@ class Grid2D {
 public:
 	Grid2D(int width, int height, const T& initialVal = T{}) :
 		width(width), height(height),
-		grid(width* height) {
-		fill(initialVal);
+		grid(checkedSize(width, height), initialVal) {
 	}
 
 	int getHeight() const;
 	int getWidth() const;
-
 	const T& getAt(int i, int j) const;
 	const T& at(int i, int j) const;
 	T& getAt(int i, int j);
@@ -21,14 +19,17 @@ public:
 	void setAt(int i, int j, T val);
 	void fill(T val);
 	size_t size() const;
-	T* getGrid() const;
+	T* getGrid();
 	bool inBounds(int i, int j) const;
 	std::string toString() const;
+
 private:
 	const int width;
 	const int height;
 
 	std::vector<T> grid;
+
+	static int checkedSize(int width, int height);
 };
 
 #include "Grid2D.tpp"

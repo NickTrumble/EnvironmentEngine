@@ -6,7 +6,7 @@
 add_executable(EnvironmentEngine
     src/main.cpp
     "src/core/Grid2D.hpp"
-    "src/core/Grid2D.tpp")
+    "src/core/Grid2D.tpp" "src/terrain/noise/Perlin.cpp" "src/terrain/noise/BseNoise.cpp" "src/terrain/noise/Simplex.cpp")
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET EnvironmentEngine PROPERTY CXX_STANDARD 20)
 endif()

@@ -40,7 +40,7 @@ int Grid2D<T>::getHeight() const {
 template<typename T>
 void Grid2D<T>::setAt(int i, int j, T val) {
 	if (!inBounds(i, j))
-		throw std::out_of_range();
+		throw std::out_of_range("Grid coordinates out of bounds.");
 	grid[j * width + i] = val;
 }
 
@@ -50,7 +50,7 @@ size_t Grid2D<T>::size() const {
 }
 
 template<typename T>
-T* Grid2D<T>::getGrid() const {
+T* Grid2D<T>::getGrid() {
 	return grid.data();
 }
 
@@ -71,12 +71,23 @@ std::string Grid2D<T>::toString() const {
 
 	output << "Grid2D: \n";
 
-	for (int i = 0; i < width; i++) {
-		for (int j = 0; j < height; j++) {
+	for (int j = 0; j < height; j++) {
+		for (int i = 0; i < width; i++) {
 			output << at(i, j);
 			output << " ";
 		}
 		output << "\n";
 	}
 	return output.str();
+}
+
+template<typename T>
+int Grid2D<T>::checkedSize(int width, int height)
+{
+	if (width <= 0 || height <= 0)
+		throw std::invalid_argument("Grid width and height must be greater than 0.");
+	if (width > std::numeric_limits<int>::max() / height)
+		throw std::invalid_argument("Grid dimensions too large.");
+
+	return width * height;
 }
